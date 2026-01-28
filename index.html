@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Conditional Sign-Up Form</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <form class="signup-form">
+        <h2>Visitor Sign-Up</h2>
+
+        <!-- Name -->
+        <label>Name</label>
+        <input type="text" required>
+
+        <!-- Date of Birth -->
+        <label>Date of Birth</label>
+        <input type="date">
+
+        <!-- Age -->
+        <label>Age</label>
+        <div class="age-box">
+            <input type="range" id="age" min="1" max="100" value="20"
+                   oninput="updateAge(this.value)">
+            <span id="ageValue">20</span>
+        </div>
+
+        <!-- Email -->
+        <label>Email</label>
+        <input type="email" required>
+
+        <!-- Website (Shown only if age ≥ 25) -->
+        <div id="websiteBlock" class="hidden">
+            <label>Website</label>
+            <input type="url" placeholder="https://example.com">
+        </div>
+
+        <button type="submit">Sign Up</button>
+    </form>
+</div>
+
+<script>
+    function updateAge(value) {
+        document.getElementById("ageValue").innerText = value;
+
+        const website = document.getElementById("websiteBlock");
+
+        if (value >= 25) {
+            website.classList.remove("hidden");
+        } else {
+            website.classList.add("hidden");
+        }
+    }
+</script>
+
+</body>
+</html>
